@@ -24,7 +24,7 @@ export class OrderController {
     public router(): Router {
         const router = Router();
         router.get("/", (req: Request, res: Response) => {
-            const raw = req.query["orderIds[]"];
+            const raw = req.query["orderIds"];
             const orderIds: string[] = Array.isArray(raw)
                 ? (raw as string[])
                 : raw !== undefined
