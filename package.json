@@ -1,0 +1,38 @@
+{
+  "name": "quickbuy",
+  "version": "1.0.0",
+  "description": "QuickBuy — grab-and-go ordering app",
+  "main": "dist/index.js",
+  "scripts": {
+    "generate:dtos": "npm run generate:items && npm run generate:items-management && npm run generate:orders && npm run generate:offers && npm run generate:offers-management",
+    "generate:items": "openapi-generator-cli generate -i openapi-spec/items-api.v1.yaml -g typescript-node -o src/model/items --additional-properties=supportsES6=true,modelPropertyNaming=original",
+    "generate:items-management": "openapi-generator-cli generate -i openapi-spec/items-management-api.v1.yaml -g typescript-node -o src/model/items-management --additional-properties=supportsES6=true,modelPropertyNaming=original",
+    "generate:orders": "openapi-generator-cli generate -i openapi-spec/orders-api.v1.yaml -g typescript-node -o src/model/orders --additional-properties=supportsES6=true,modelPropertyNaming=original",
+    "generate:offers": "openapi-generator-cli generate -i openapi-spec/offers-api.v1.yaml -g typescript-node -o src/model/offers --additional-properties=supportsES6=true,modelPropertyNaming=original",
+    "generate:offers-management": "openapi-generator-cli generate -i openapi-spec/offers-management-api.v1.yaml -g typescript-node -o src/model/offers-management --additional-properties=supportsES6=true,modelPropertyNaming=original",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "ts-node src/index.ts",
+    "test": "mocha"
+  },
+  "dependencies": {
+    "@types/request": "^2.48.13",
+    "express": "^4.19.2",
+    "request": "^2.88.2"
+  },
+  "devDependencies": {
+    "@openapitools/openapi-generator-cli": "^2.13.4",
+    "@types/chai": "^4.3.16",
+    "@types/express": "^4.17.21",
+    "@types/mocha": "^10.0.7",
+    "@types/node": "^20.14.0",
+    "@types/sinon": "^17.0.3",
+    "@types/supertest": "^6.0.2",
+    "chai": "^4.4.1",
+    "mocha": "^10.7.0",
+    "sinon": "^18.0.0",
+    "supertest": "^7.0.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.5.0"
+  }
+}
